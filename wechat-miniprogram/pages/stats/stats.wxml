@@ -1,0 +1,94 @@
+<!-- stats.wxml -->
+<view class="container">
+  <!-- 日期范围选择 -->
+  <view class="card">
+    <view class="date-range-selector">
+      <text class="label">统计周期</text>
+      <picker mode="daterange" bindchange="onDateRangeChange" value="{{dateRange}}" start="{{startDate}}" end="{{endDate}}">
+        <view class="picker">
+          <text>{{dateRangeText}}</text>
+          <text class="picker-arrow">></text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 统计数据卡片 -->
+  <view class="stats-grid">
+    <view class="stat-card">
+      <text class="stat-value">{{stats.totalDistance}}</text>
+      <text class="stat-label">总距离(km)</text>
+    </view>
+    
+    <view class="stat-card">
+      <text class="stat-value">{{stats.totalRuns}}</text>
+      <text class="stat-label">总次数</text>
+    </view>
+    
+    <view class="stat-card">
+      <text class="stat-value">{{stats.averagePace}}</text>
+      <text class="stat-label">平均配速</text>
+    </view>
+    
+    <view class="stat-card">
+      <text class="stat-value">{{stats.averageHeartRate}}</text>
+      <text class="stat-label">平均心率</text>
+    </view>
+    
+    <view class="stat-card">
+      <text class="stat-value">{{stats.longestRun}}</text>
+      <text class="stat-label">最长单次(km)</text>
+    </view>
+    
+    <view class="stat-card">
+      <text class="stat-value">{{stats.totalDuration}}</text>
+      <text class="stat-label">总时长</text>
+    </view>
+  </view>
+
+  <!-- 训练类型分布 -->
+  <view class="card">
+    <text class="title">训练类型分布</text>
+    <view class="training-type-distribution">
+      <view wx:for="{{trainingTypeDistribution}}" wx:key="type" class="distribution-item">
+        <view class="distribution-header">
+          <text class="distribution-type">{{item.type}}</text>
+          <text class="distribution-count">{{item.count}} 次</text>
+        </view>
+        <view class="distribution-bar">
+          <view class="bar-fill" style="width: {{item.percentage}}%"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 跑步记录列表 -->
+  <view class="card">
+    <text class="title">跑步记录</text>
+    <view class="record-list">
+      <view wx:for="{{runningRecords}}" wx:key="id" class="record-item">
+        <view class="record-date">
+          <text class="date-text">{{item.recordDate}}</text>
+        </view>
+        <view class="record-details">
+          <view class="detail-row">
+            <text class="detail-label">距离</text>
+            <text class="detail-value">{{item.distance}} km</text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-label">配速</text>
+            <text class="detail-value">{{item.pace}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-label">训练类型</text>
+            <text class="training-type-tag {{getTrainingTypeClass(item.trainingType)}}">{{getTrainingTypeText(item.trainingType)}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <view wx:if="{{runningRecords.length === 0}}" class="no-records">
+        <text class="text">暂无跑步记录</text>
+      </view>
+    </view>
+  </view>
+</view>

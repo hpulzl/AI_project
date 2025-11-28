@@ -1,0 +1,41 @@
+<!-- running-record.wxml -->
+<view class="container">
+  <view class="card">
+    <text class="title">跑步打卡</text>
+    
+    <view class="form-group">
+      <text class="label">距离（公里）</text>
+      <input class="input" placeholder="请输入跑步距离" type="number" bindinput="onDistanceInput" value="{{runningRecord.distance}}" />
+    </view>
+    
+    <view class="form-group">
+      <text class="label">时间（分钟）</text>
+      <input class="input" placeholder="请输入跑步时间（分钟）" type="number" bindinput="onTimeInput" value="{{runningRecord.time}}" />
+    </view>
+    
+    <view class="form-group">
+      <text class="label">配速</text>
+      <input class="input" placeholder="系统自动计算" disabled value="{{runningRecord.pace}}" />
+    </view>
+    
+    <view class="form-group">
+      <text class="label">平均心率</text>
+      <input class="input" placeholder="请输入平均心率（可选）" type="number" bindinput="onHeartRateInput" value="{{runningRecord.heartRate}}" />
+    </view>
+    
+    <view class="form-group">
+      <text class="label">训练类型</text>
+      <picker class="picker" bindchange="onTrainingTypeChange" value="{{trainingTypeIndex}}" range="{{trainingTypeOptions}}">
+        <text>{{trainingTypeOptions[trainingTypeIndex]}}</text>
+        <text class="picker-arrow">></text>
+      </picker>
+    </view>
+    
+    <view class="form-group">
+      <text class="label">备注</text>
+      <textarea class="textarea" placeholder="请输入备注（可选）" bindinput="onNotesInput" value="{{runningRecord.notes}}" />
+    </view>
+    
+    <button class="btn btn-primary" bindtap="submitRunningRecord">提交打卡</button>
+  </view>
+</view>

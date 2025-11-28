@@ -1,0 +1,79 @@
+<!-- training-plan.wxml -->
+<view class="container">
+  <!-- 训练计划基本信息 -->
+  <view class="card">
+    <text class="title">{{trainingPlan.planName}}</text>
+    <text class="period-text">训练周期：{{trainingPlan.startDate}} 至 {{trainingPlan.endDate}}</text>
+    <text class="period-text">总周数：{{totalWeeks}} 周</text>
+  </view>
+
+  <!-- 周选择器 -->
+  <view class="card">
+    <view class="week-selector">
+      <button class="week-btn" bindtap="prevWeek" disabled="{{currentWeek === 1}}">上一周</button>
+      <view class="week-info">
+        <text class="week-text">第 {{currentWeek}} 周</text>
+      </view>
+      <button class="week-btn" bindtap="nextWeek" disabled="{{currentWeek === totalWeeks}}">下一周</button>
+    </view>
+  </view>
+
+  <!-- 本周训练安排 -->
+  <view class="card">
+    <text class="title">本周训练安排</text>
+    
+    <view class="training-list">
+      <view wx:for="{{weeklyTrainingDays}}" wx:key="id" class="training-item {{item.isCompleted ? 'completed' : ''}}">
+        <view class="training-header">
+          <view class="training-date">
+            <text class="date-text">{{item.trainingDate}}</text>
+            <text class="day-text">{{item.dayOfWeek}}</text>
+          </view>
+          <view class="training-type">
+            <text class="training-type-tag {{getTrainingTypeClass(item.trainingType)}}">{{getTrainingTypeText(item.trainingType)}}</text>
+          </view>
+        </view>
+        
+        <view class="training-details">
+          <view class="detail-item">
+            <text class="detail-label">距离</text>
+            <text class="detail-value">{{item.distance}} km</text>
+          </view>
+          <view class="detail-item">
+            <text class="detail-label">配速</text>
+            <text class="detail-value">{{item.pace}}</text>
+          </view>
+        </view>
+        
+        <view class="training-description">
+          <text class="text">{{item.description}}</text>
+        </view>
+        
+        <view class="training-action">
+          <button class="complete-btn {{item.isCompleted ? 'completed' : ''}}" bindtap="toggleComplete" data-id="{{item.id}}">
+            {{item.isCompleted ? '已完成' : '标记完成'}}
+          </button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 训练完成统计 -->
+  <view class="card">
+    <view class="progress-section">
+      <view class="progress-info">
+        <text class="text">本周完成率</text>
+        <text class="text">{{weeklyCompletionRate}}%</text>
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{weeklyCompletionRate}}%"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 没有训练计划时的提示 -->
+  <view wx:if="{{!trainingPlan}}" class="no-plan">
+    <text class="no-plan-text">还没有生成训练计划</text>
+    <button class="btn btn-primary" bindtap="goToRunnerInfo">去生成训练计划</button>
+  </view>
+</view>

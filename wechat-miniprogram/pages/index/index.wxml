@@ -1,0 +1,82 @@
+<!-- index.wxml -->
+<view class="container">
+  <!-- 欢迎信息 -->
+  <view class="welcome-section">
+    <text class="welcome-text">欢迎回来，{{runnerName}}</text>
+    <text class="date-text">{{currentDate}}</text>
+  </view>
+
+  <!-- 今日训练任务 -->
+  <view class="card">
+    <view class="section-header">
+      <text class="title">今日训练</text>
+      <navigator url="/pages/training-plan/training-plan" class="more-link">查看全部</navigator>
+    </view>
+    
+    <view wx:if="{{todayTraining}}" class="training-content">
+      <view class="training-type">
+        <text class="training-type-tag {{getTrainingTypeClass(todayTraining.trainingType)}}">{{getTrainingTypeText(todayTraining.trainingType)}}</text>
+      </view>
+      <view class="training-details">
+        <text class="training-distance">{{todayTraining.distance}} km</text>
+        <text class="training-pace">配速: {{todayTraining.pace}}</text>
+      </view>
+      <view class="training-description">
+        <text class="text">{{todayTraining.description}}</text>
+      </view>
+    </view>
+    
+    <view wx:else class="no-training">
+      <text class="text">今天没有训练任务，好好休息吧！</text>
+    </view>
+  </view>
+
+  <!-- 快速打卡按钮 -->
+  <view class="quick-action">
+    <button class="btn btn-primary" bindtap="goToRunningRecord">立即跑步打卡</button>
+  </view>
+
+  <!-- 跑步统计 -->
+  <view class="card">
+    <view class="section-header">
+      <text class="title">跑步统计</text>
+      <navigator url="/pages/stats/stats" class="more-link">查看详情</navigator>
+    </view>
+    
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-value">{{stats.totalDistance}}</text>
+        <text class="stat-label">总距离(km)</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.totalRuns}}</text>
+        <text class="stat-label">总次数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.averagePace}}</text>
+        <text class="stat-label">平均配速</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.longestRun}}</text>
+        <text class="stat-label">最长单次(km)</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 训练进度 -->
+  <view class="card">
+    <view class="section-header">
+      <text class="title">训练进度</text>
+    </view>
+    
+    <view class="progress-section">
+      <view class="progress-info">
+        <text class="text">已完成 {{completedTrainings}} / {{totalTrainings}} 次训练</text>
+        <text class="text">计划进度: {{progressPercentage}}%</text>
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{progressPercentage}}%"></view>
+      </view>
+    </view>
+  </view>
+</view>

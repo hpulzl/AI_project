@@ -1,0 +1,135 @@
+/* index.wxss */
+
+/* 欢迎信息样式 */
+.welcome-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding: 20rpx;
+  background-color: #4A90E2;
+  color: #ffffff;
+  border-radius: 12rpx;
+}
+
+.welcome-text {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.date-text {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* 卡片标题样式 */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.more-link {
+  font-size: 14px;
+  color: #4A90E2;
+  text-decoration: underline;
+}
+
+/* 今日训练内容样式 */
+.training-content {
+  padding: 20rpx 0;
+}
+
+.training-type {
+  margin-bottom: 16rpx;
+}
+
+.training-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.training-distance {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333333;
+}
+
+.training-pace {
+  font-size: 16px;
+  color: #666666;
+}
+
+.training-description {
+  margin-top: 16rpx;
+}
+
+.no-training {
+  text-align: center;
+  padding: 40rpx 0;
+  color: #999999;
+}
+
+/* 快速打卡按钮样式 */
+.quick-action {
+  margin: 20rpx 0;
+}
+
+/* 统计网格样式 */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+  margin-top: 20rpx;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  border-radius: 12rpx;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #4A90E2;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #666666;
+}
+
+/* 进度条样式 */
+.progress-section {
+  margin-top: 20rpx;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 12rpx;
+  background-color: #f0f0f0;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: #4A90E2;
+  border-radius: 6rpx;
+  transition: width 0.3s ease;
+}

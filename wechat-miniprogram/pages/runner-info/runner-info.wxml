@@ -1,0 +1,83 @@
+<!-- runner-info.wxml -->
+<view class="container">
+  <view class="card">
+    <text class="title">跑者基本信息</text>
+    
+    <view class="form-group">
+      <text class="label">姓名<text class="required">*</text></text>
+      <input class="input" placeholder="请输入您的姓名" bindinput="onNameInput" value="{{runnerInfo.name}}" />
+    </view>
+    
+    <view class="form-group">
+      <text class="label">年龄<text class="required">*</text></text>
+      <input class="input" placeholder="请输入您的年龄" type="number" bindinput="onAgeInput" value="{{runnerInfo.age}}" />
+    </view>
+    
+    <view class="form-group">
+      <text class="label">跑龄（年）<text class="required">*</text></text>
+      <input class="input" placeholder="请输入您的跑龄" type="number" bindinput="onRunningAgeInput" value="{{runnerInfo.runningAge}}" />
+    </view>
+    
+    <view class="form-group">
+      <text class="label">月跑量（公里）<text class="required">*</text></text>
+      <input class="input" placeholder="请输入您的月跑量" type="number" bindinput="onMonthlyMileageInput" value="{{runnerInfo.monthlyMileage}}" />
+    </view>
+    
+    <view class="form-group">
+      <text class="label">每周跑步次数<text class="required">*</text></text>
+      <input class="input" placeholder="请输入您每周跑步次数" type="number" bindinput="onWeeklyFrequencyInput" value="{{runnerInfo.weeklyFrequency}}" />
+    </view>
+  </view>
+  
+  <view class="card">
+    <text class="title">全马成绩信息</text>
+    
+    <view class="form-group">
+      <text class="label">近一年全马成绩<text class="required">*</text></text>
+      <view class="time-picker">
+        <view class="time-picker-group">
+          <picker mode="selector" range="{{hourOptions}}" bindchange="onRecentMarathonHourChange" value="{{recentMarathonHour}}">
+            <view class="time-picker-item">{{hourOptions[recentMarathonHour]}}</view>
+          </picker>
+          <text class="time-separator">:</text>
+          <picker mode="selector" range="{{minuteOptions}}" bindchange="onRecentMarathonMinuteChange" value="{{recentMarathonMinute}}">
+            <view class="time-picker-item">{{minuteOptions[recentMarathonMinute]}}</view>
+          </picker>
+          <text class="time-separator">:</text>
+          <picker mode="selector" range="{{secondOptions}}" bindchange="onRecentMarathonSecondChange" value="{{recentMarathonSecond}}">
+            <view class="time-picker-item">{{secondOptions[recentMarathonSecond]}}</view>
+          </picker>
+        </view>
+      </view>
+    </view>
+    
+    <view class="form-group">
+      <text class="label">全马PB目标<text class="required">*</text></text>
+      <view class="time-picker">
+        <view class="time-picker-group">
+          <picker mode="selector" range="{{hourOptions}}" bindchange="onTargetMarathonHourChange" value="{{targetMarathonHour}}">
+            <view class="time-picker-item">{{hourOptions[targetMarathonHour]}}</view>
+          </picker>
+          <text class="time-separator">:</text>
+          <picker mode="selector" range="{{minuteOptions}}" bindchange="onTargetMarathonMinuteChange" value="{{targetMarathonMinute}}">
+            <view class="time-picker-item">{{minuteOptions[targetMarathonMinute]}}</view>
+          </picker>
+          <text class="time-separator">:</text>
+          <picker mode="selector" range="{{secondOptions}}" bindchange="onTargetMarathonSecondChange" value="{{targetMarathonSecond}}">
+            <view class="time-picker-item">{{secondOptions[targetMarathonSecond]}}</view>
+          </picker>
+        </view>
+      </view>
+    </view>
+    
+    <view class="form-group">
+      <text class="label">目标完成时间<text class="required">*</text></text>
+      <picker class="picker" bindchange="onTargetCompletionTimeChange" value="{{targetCompletionTimeIndex}}" range="{{targetCompletionTimeOptions}}">
+        <text>{{targetCompletionTimeOptions[targetCompletionTimeIndex]}}</text>
+        <text class="picker-arrow">></text>
+      </picker>
+    </view>
+  </view>
+  
+  <button class="btn btn-primary" bindtap="saveRunnerInfo">保存并生成训练计划</button>
+</view>
