@@ -94,6 +94,7 @@
   align-items: center;
   justify-content: space-between;
   background-color: #ffffff;
+  height: 80rpx;
 }
 
 .time-picker-item {
@@ -113,4 +114,14 @@
   font-size: 18px;
   color: #333333;
   font-weight: bold;
+  margin: 0 10rpx;
+}
+
+/* 修复picker组件默认样式 */
+.time-picker picker {
+  height: 80rpx;
+  line-height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }

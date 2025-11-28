@@ -89,10 +89,15 @@ Page({
       if (runnerInfo.recentMarathonTime) {
         const timeParts = runnerInfo.recentMarathonTime.split(':');
         if (timeParts.length === 3) {
+          // 确保时间值在合理范围内
+          const hour = Math.min(Math.max(parseInt(timeParts[0]) || 0, 0), 9);
+          const minute = Math.min(Math.max(parseInt(timeParts[1]) || 0, 0), 59);
+          const second = Math.min(Math.max(parseInt(timeParts[2]) || 0, 0), 59);
+          
           this.setData({
-            recentMarathonHour: parseInt(timeParts[0]),
-            recentMarathonMinute: parseInt(timeParts[1]),
-            recentMarathonSecond: parseInt(timeParts[2])
+            recentMarathonHour: hour,
+            recentMarathonMinute: minute,
+            recentMarathonSecond: second
           });
         }
       }
@@ -101,10 +106,15 @@ Page({
       if (runnerInfo.targetMarathonTime) {
         const timeParts = runnerInfo.targetMarathonTime.split(':');
         if (timeParts.length === 3) {
+          // 确保时间值在合理范围内
+          const hour = Math.min(Math.max(parseInt(timeParts[0]) || 0, 0), 9);
+          const minute = Math.min(Math.max(parseInt(timeParts[1]) || 0, 0), 59);
+          const second = Math.min(Math.max(parseInt(timeParts[2]) || 0, 0), 59);
+          
           this.setData({
-            targetMarathonHour: parseInt(timeParts[0]),
-            targetMarathonMinute: parseInt(timeParts[1]),
-            targetMarathonSecond: parseInt(timeParts[2])
+            targetMarathonHour: hour,
+            targetMarathonMinute: minute,
+            targetMarathonSecond: second
           });
         }
       }
