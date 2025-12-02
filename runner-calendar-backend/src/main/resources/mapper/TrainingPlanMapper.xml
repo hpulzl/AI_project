@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.runnercalendar.mapper.TrainingPlanMapper">
+
+    <!-- 根据跑者ID查询训练计划 -->
+    <select id="selectByRunnerId" resultType="com.runnercalendar.entity.TrainingPlan">
+        SELECT * FROM training_plan WHERE runner_id = #{runnerId}
+    </select>
+
+</mapper>

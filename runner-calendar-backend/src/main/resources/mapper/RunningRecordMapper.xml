@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.runnercalendar.mapper.RunningRecordMapper">
+    <!-- 基础结果映射 -->
+    <resultMap id="RunningRecordMap" type="com.runnercalendar.entity.RunningRecord">
+        <id property="id" column="id"/>
+        <result property="runnerId" column="runner_id"/>
+        <result property="imageUrl" column="image_url"/>
+        <result property="notes" column="notes"/>
+        <result property="recordDate" column="record_date"/>
+        <result property="distance" column="distance"/>
+        <result property="pace" column="pace"/>
+        <result property="heartRate" column="heart_rate"/>
+        <result property="duration" column="duration"/>
+        <result property="trainingType" column="training_type"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <!-- 根据跑者ID和日期范围查询跑步记录 -->
+    <select id="selectByRunnerIdAndDateRange" resultMap="RunningRecordMap">
+        SELECT * FROM running_record
+        WHERE runner_id = #{runnerId}
+        AND record_date BETWEEN #{startDate} AND #{endDate}
+        ORDER BY record_date DESC
+    </select>
+
+    <!-- 查询跑者在指定日期范围内的总距离 -->
+    <select id="selectTotalDistanceByRunnerIdAndDateRange" resultType="Double">
+        SELECT COALESCE(SUM(distance), 0) FROM running_record
+        WHERE runner_id = #{runnerId}
+        AND record_date BETWEEN #{startDate} AND #{endDate}
+    </select>
+
+    <!-- 查询跑者在指定日期范围内的总跑步次数 -->
+    <select id="selectTotalRunsByRunnerIdAndDateRange" resultType="Integer">
+        SELECT COUNT(*) FROM running_record
+        WHERE runner_id = #{runnerId}
+        AND record_date BETWEEN #{startDate} AND #{endDate}
+    </select>
+
+    <!-- 查询跑者在指定日期范围内的最长跑步距离 -->
+    <select id="selectLongestRunByRunnerIdAndDateRange" resultType="Double">
+        SELECT COALESCE(MAX(distance), 0) FROM running_record
+        WHERE runner_id = #{runnerId}
+        AND record_date BETWEEN #{startDate} AND #{endDate}
+    </select>
+
+    <!-- 查询跑者在指定日期范围内的总持续时间 -->
+    <select id="selectTotalDurationByRunnerIdAndDateRange" resultType="Integer">
+        SELECT COALESCE(SUM(duration), 0) FROM running_record
+        WHERE runner_id = #{runnerId}
+        AND record_date BETWEEN #{startDate} AND #{endDate}
+    </select>
+</mapper>
