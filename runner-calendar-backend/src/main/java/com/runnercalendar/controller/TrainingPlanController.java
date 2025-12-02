@@ -34,7 +34,7 @@ public class TrainingPlanController {
     public Result<TrainingPlan> generateTrainingPlan(@RequestBody Map<String, Long> request) {
         Long runnerId = request.get("runnerId");
         if (runnerId == null) {
-            throw new BusinessException("跑者ID不能为空", "PARAM_ERROR");
+            throw new BusinessException("跑者ID不能为空", "PARAM_ERROR", Result.PARAM_ERROR_CODE);
         }
         TrainingPlan trainingPlan = trainingPlanService.generateTrainingPlan(runnerId);
         return Result.success(trainingPlan);
@@ -49,7 +49,7 @@ public class TrainingPlanController {
     public Result<TrainingPlan> getTrainingPlanById(@PathVariable Long id) {
         TrainingPlan trainingPlan = trainingPlanService.getTrainingPlanById(id);
         if (trainingPlan == null) {
-            throw new BusinessException("训练计划不存在", "PLAN_NOT_FOUND");
+            throw new BusinessException("训练计划不存在", "PLAN_NOT_FOUND", Result.NOT_FOUND_CODE);
         }
         return Result.success(trainingPlan);
     }

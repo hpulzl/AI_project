@@ -5,8 +5,8 @@ import lombok.Data;
 import java.io.Serializable;
 
 /**
- * API响应结果统一封装类
- * 所有Controller接口返回统一使用此对象封装
+ * 统一响应结果类
+ * 所有API接口返回统一使用此类封装
  * @author RunnerCalendar
  */
 @Data
@@ -15,13 +15,37 @@ public class Result<T> implements Serializable {
     private static final long serialVersionUID = 1L;
     
     /**
-     * 响应状态码
-     * 200：成功
-     * 400：请求参数错误
-     * 401：未授权
-     * 403：禁止访问
-     * 404：资源不存在
-     * 500：服务器内部错误
+     * 成功状态码
+     */
+    public static final Integer SUCCESS_CODE = 200;
+    
+    /**
+     * 参数错误状态码
+     */
+    public static final Integer PARAM_ERROR_CODE = 400;
+    
+    /**
+     * 未授权状态码
+     */
+    public static final Integer UNAUTHORIZED_CODE = 401;
+    
+    /**
+     * 禁止访问状态码
+     */
+    public static final Integer FORBIDDEN_CODE = 403;
+    
+    /**
+     * 资源不存在状态码
+     */
+    public static final Integer NOT_FOUND_CODE = 404;
+    
+    /**
+     * 服务器内部错误状态码
+     */
+    public static final Integer SERVER_ERROR_CODE = 500;
+    
+    /**
+     * 状态码
      */
     private Integer code;
     
@@ -36,7 +60,7 @@ public class Result<T> implements Serializable {
     private T data;
     
     /**
-     * 构造函数
+     * 默认构造函数
      */
     public Result() {
     }
@@ -55,46 +79,61 @@ public class Result<T> implements Serializable {
     
     /**
      * 成功响应
-     * @param data 数据
+     * @param data 响应数据
+     * @param <T> 数据类型
      * @return Result对象
      */
     public static <T> Result<T> success(T data) {
-        return new Result<>(200, "success", data);
+        return new Result<>(SUCCESS_CODE, "操作成功", data);
     }
     
     /**
      * 成功响应（无数据）
+     * @param <T> 数据类型
      * @return Result对象
      */
     public static <T> Result<T> success() {
-        return new Result<>(200, "success", null);
+        return new Result<>(SUCCESS_CODE, "操作成功", null);
     }
     
     /**
      * 错误响应
      * @param code 错误码
      * @param message 错误消息
+     * @param <T> 数据类型
      * @return Result对象
      */
-    public static <T> Result<T> error(Integer code, String message) {
+    public static <T> Result<T> fail(Integer code, String message) {
         return new Result<>(code, message, null);
     }
     
     /**
-     * 业务错误响应
+     * 参数错误响应
      * @param message 错误消息
+     * @param <T> 数据类型
      * @return Result对象
      */
-    public static <T> Result<T> businessError(String message) {
-        return new Result<>(400, message, null);
+    public static <T> Result<T> paramError(String message) {
+        return new Result<>(PARAM_ERROR_CODE, message, null);
     }
     
     /**
      * 资源不存在响应
      * @param message 错误消息
+     * @param <T> 数据类型
      * @return Result对象
      */
     public static <T> Result<T> notFound(String message) {
-        return new Result<>(404, message, null);
+        return new Result<>(NOT_FOUND_CODE, message, null);
+    }
+    
+    /**
+     * 服务器内部错误响应
+     * @param message 错误消息
+     * @param <T> 数据类型
+     * @return Result对象
+     */
+    public static <T> Result<T> serverError(String message) {
+        return new Result<>(SERVER_ERROR_CODE, message, null);
     }
 }

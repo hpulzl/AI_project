@@ -28,7 +28,7 @@ public class GlobalExceptionHandler {
         System.err.println("业务异常: " + e.getMessage() + ", 错误码: " + e.getErrorCode());
         
         // 返回业务异常对应的错误响应
-        return Result.error(400, e.getMessage());
+        return Result.fail(e.getErrorCode(), e.getMessage());
     }
     
     /**
@@ -44,7 +44,7 @@ public class GlobalExceptionHandler {
         System.err.println("参数异常: " + e.getMessage());
         
         // 返回参数错误响应
-        return Result.error(400, e.getMessage());
+        return Result.fail(Result.PARAM_ERROR_CODE, e.getMessage());
     }
     
     /**
@@ -61,6 +61,6 @@ public class GlobalExceptionHandler {
         e.printStackTrace();
         
         // 返回系统错误响应
-        return Result.error(500, "系统内部错误，请稍后重试");
+        return Result.serverError("系统内部错误，请稍后重试");
     }
 }
