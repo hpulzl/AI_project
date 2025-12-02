@@ -17,32 +17,32 @@ public class Result<T> implements Serializable {
     /**
      * 成功状态码
      */
-    public static final Integer SUCCESS_CODE = 200;
+    public static final Integer SUCCESS_CODE = 0;
     
     /**
-     * 参数错误状态码
+     * 系统级错误：参数错误
      */
-    public static final Integer PARAM_ERROR_CODE = 400;
+    public static final Integer PARAM_ERROR_CODE = 10001;
     
     /**
-     * 未授权状态码
+     * 系统级错误：未授权
      */
-    public static final Integer UNAUTHORIZED_CODE = 401;
+    public static final Integer UNAUTHORIZED_CODE = 10002;
     
     /**
-     * 禁止访问状态码
+     * 系统级错误：禁止访问
      */
-    public static final Integer FORBIDDEN_CODE = 403;
+    public static final Integer FORBIDDEN_CODE = 10003;
     
     /**
-     * 资源不存在状态码
+     * 业务级错误：资源不存在
      */
-    public static final Integer NOT_FOUND_CODE = 404;
+    public static final Integer NOT_FOUND_CODE = 20001;
     
     /**
-     * 服务器内部错误状态码
+     * 系统级错误：服务器内部错误
      */
-    public static final Integer SERVER_ERROR_CODE = 500;
+    public static final Integer SERVER_ERROR_CODE = 10004;
     
     /**
      * 状态码

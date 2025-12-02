@@ -28,7 +28,8 @@ public class GlobalExceptionHandler {
         System.err.println("业务异常: " + e.getMessage() + ", 错误码: " + e.getErrorCode());
         
         // 返回业务异常对应的错误响应
-        return Result.fail(e.getErrorCode(), e.getMessage());
+        // 使用业务错误码，避免与HTTP状态码冲突
+        return Result.fail(e.getCode(), e.getMessage());
     }
     
     /**

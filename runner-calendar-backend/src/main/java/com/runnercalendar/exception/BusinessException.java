@@ -31,7 +31,7 @@ public class BusinessException extends RuntimeException {
     public BusinessException(String message) {
         super(message);
         this.errorCode = "BUSINESS_ERROR";
-        this.code = 400; // 默认参数错误
+        this.code = 10001; // 默认参数错误（使用业务错误码，避免与HTTP状态码冲突）
     }
     
     /**
@@ -42,7 +42,7 @@ public class BusinessException extends RuntimeException {
     public BusinessException(String message, String errorCode) {
         super(message);
         this.errorCode = errorCode;
-        this.code = 400; // 默认参数错误
+        this.code = 10001; // 默认参数错误（使用业务错误码）
     }
     
     /**
@@ -76,7 +76,7 @@ public class BusinessException extends RuntimeException {
     public BusinessException(String message, Throwable cause) {
         super(message, cause);
         this.errorCode = "BUSINESS_ERROR";
-        this.code = 400; // 默认参数错误
+        this.code = 10001; // 默认参数错误（使用业务错误码）
     }
     
     /**
@@ -88,7 +88,7 @@ public class BusinessException extends RuntimeException {
     public BusinessException(String message, String errorCode, Throwable cause) {
         super(message, cause);
         this.errorCode = errorCode;
-        this.code = 400; // 默认参数错误
+        this.code = 10001; // 默认参数错误（使用业务错误码）
     }
     
     /**
