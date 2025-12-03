@@ -2,6 +2,7 @@ package com.runnercalendar.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.runnercalendar.entity.TrainingPlan;
+import java.util.List;
 
 /**
  * 训练计划Mapper接口
@@ -13,7 +14,7 @@ public interface TrainingPlanMapper extends BaseMapper<TrainingPlan> {
     /**
      * 根据跑者ID查询训练计划
      * @param runnerId 跑者ID
-     * @return 训练计划对象，如果不存在则返回null
+     * @return 训练计划对象列表，如果不存在则返回空列表
      */
-    TrainingPlan selectByRunnerId(Long runnerId);
+    List<TrainingPlan> selectByRunnerId(Long runnerId);
 }

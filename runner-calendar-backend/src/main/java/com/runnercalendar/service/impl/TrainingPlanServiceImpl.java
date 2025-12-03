@@ -73,16 +73,19 @@ public class TrainingPlanServiceImpl implements TrainingPlanService {
     
     @Override
     public TrainingPlan getTrainingPlanByRunnerId(Long runnerId) {
-        // 根据跑者ID查询训练计划
-        TrainingPlan trainingPlan = trainingPlanMapper.selectByRunnerId(runnerId);
-        if (trainingPlan != null) {
+        // 根据跑者ID查询训练计划列表
+        List<TrainingPlan> trainingPlans = trainingPlanMapper.selectByRunnerId(runnerId);
+        if (trainingPlans != null && !trainingPlans.isEmpty()) {
+            // 获取最新的训练计划（列表已按create_time降序排列，取第一个）
+            TrainingPlan trainingPlan = trainingPlans.get(0);
             // 查询训练日列表
             List<TrainingDay> trainingDays = trainingDayMapper.selectByPlanId(trainingPlan.getId());
             trainingPlan.setTrainingDays(trainingDays);
+            return trainingPlan;
         } else {
             // 如果没有找到训练计划，输出友好提示
             System.out.println("未找到ID为" + runnerId + "的跑者的训练计划");
+            return null;
         }
-        return trainingPlan;
     }
 }
